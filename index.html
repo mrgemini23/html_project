@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Vault</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+        <video class="bg-video" autoplay muted loop playsinline>
+        <source src="vid.mp4" type="video/mp4">
+    </video>
+
+    <header>
+        <div class="logo">My Shop</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <section class="shop">
+        <h1>Welcome to Beauty Vault</h1>
+        <p>A lightweight hydrating skincare that deeply nourishes your skin,
+            leaving it smooth, radiant, and glowing all day.</p>
+        <button>Shop Now</button>
+    </section>
+
+    <main class="product-page">
+
+        <h2>Featured Products</h2>
+
+        <div class="product-layout">
+
+            <div class="product-images">
+                <div class="main-image-wrap">
+                    <img src="product.jpeg" class="main-image" id="mainImage" alt="Product">
+                </div>
+                <div class="thumbnails">
+                    <img src="1.jpeg" alt="View 1" onclick="changeImage(this)">
+                    <img src="2.jpeg" alt="View 2" onclick="changeImage(this)">
+                    <img src="3.jpeg" alt="View 3" onclick="changeImage(this)">
+                    <img src="4.jpeg" alt="View 4" onclick="changeImage(this)">
+                    <img src="5.jpeg" alt="View 5" onclick="changeImage(this)">
+                </div>
+            </div>
+	
+            <div class="product-details">
+                <h3>✨ Glow Radiance Skincare Set ✨</h3>
+
+                <p class="product-desc">
+                    Reveal your natural beauty with the Glow Radiance Skincare Set — your all-in-one solution for healthy, glowing skin.
+                    Formulated with gentle yet effective ingredients, this skincare line deeply cleanses, hydrates, and nourishes your skin,
+                    leaving it soft, smooth, and radiant every day.
+                </p>
+
+                <div class="price">Php 2,000.00</div>
+
+                <div class="option-row">
+                    <label>Size:</label>
+                    <select>
+                        <option>30ml</option>
+                        <option>50ml</option>
+                        <option>100ml</option>
+                    </select>
+                </div>
+
+                <div class="option-row">
+                    <label>Quantity:</label>
+                    <input type="number" value="1" min="1">
+                </div>
+
+                <button class="add-to-cart">Add to Cart</button>
+
+                <div class="tabs">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" onclick="showTab('desc', this)">Description</button>
+                        <button class="tab-btn" onclick="showTab('reviews', this)">Reviews</button>
+                    </div>
+                    <div class="tab-content">
+                        <div id="desc" class="tab-panel active">
+                            <p>This skincare set is enriched with Vitamin C and Hyaluronic Acid to hydrate and brighten your skin. Suitable for all skin types.</p>
+                        </div>
+                        <div id="reviews" class="tab-panel">
+                            <p>⭐️⭐️⭐️⭐️⭐️ <strong>Celena</strong> — Amazing product!</p>
+                            <p>⭐️⭐️⭐️⭐️ <strong>Morgan</strong> — Very hydrating!</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Beauty Vault | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        function changeImage(thumbnail) {
+            document.getElementById('mainImage').src = thumbnail.src;
+        }
+
+        function showTab(tabId, btn) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
